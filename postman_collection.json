@@ -1,0 +1,390 @@
+{
+	"info": {
+		"_postman_id": "7a356070-5bbf-4a92-be20-21a4f02888cf",
+		"name": "SIMARU - 10 Functional Test Cases",
+		"description": "Postman Collection untuk 10 functional test case pada modul Management User, Reset Password, dan Dashboard Admin. Dilengkapi dengan request login di awal untuk menyetel session cookie.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "GROUP-5-TC-FUN-LG-01: Login Admin untuk",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 or 302\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 302]);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "username",
+							"value": "ADMIN001",
+							"description": "NIM/NIP Admin",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "@Dmin123",
+							"description": "Password Admin",
+							"type": "text"
+						},
+						{
+							"key": "cf-turnstile-response",
+							"value": "",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/auth/login/signin",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"auth",
+						"login",
+						"signin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GROUP-5-TC-FUN-RP-01: Tampilkan Halaman Lupa Password",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"pm.test(\"Halaman Lupa Password dimuat\", function () {",
+							"    pm.expect(pm.response.text()).to.include(\"Lupa password?\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/auth/password/forget",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"auth",
+						"password",
+						"forget"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GROUP-5-TC-FUN-RP-02: Kirim Token Reset Password (Email Terdaftar)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 or 302\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 302]);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "email",
+							"value": "sellolintang242@gmail.com",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/auth/password/send_token",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"auth",
+						"password",
+						"send_token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GROUP-5-TC-FUN-RP-03: Redirect Sukses Setelah Kirim Token",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/auth/password/successfully_sent",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"auth",
+						"password",
+						"successfully_sent"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GROUP-5-TC-FUN-MU-01: Tampilkan Daftar Pengguna Admin",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/admin/user/index",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"admin",
+						"user",
+						"index"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GROUP-5-TC-FUN-MU-02: Filter Pengguna Berstatus Active",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/admin/user/index?status=Active",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"admin",
+						"user",
+						"index"
+					],
+					"query": [
+						{
+							"key": "status",
+							"value": "Active"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GROUP-5-TC-FUN-MU-04: Filter Pengguna Berdasarkan Role Mahasiswa",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/admin/user/index?type=Mahasiswa",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"admin",
+						"user",
+						"index"
+					],
+					"query": [
+						{
+							"key": "type",
+							"value": "Mahasiswa"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GROUP-5-TC-FUN-DA-01: Tampilkan Halaman Dashboard Admin",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/admin/dashboard/index",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"admin",
+						"dashboard",
+						"index"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GROUP-5-TC-FUN-DA-06: Ambil Grafik Bulanan (JSON)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"pm.test(\"Response is JSON\", function () {",
+							"    pm.response.to.be.json;",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/admin/dashboard/get_chart_data",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"admin",
+						"dashboard",
+						"get_chart_data"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GROUP-5-TC-FUN-DA-07: Ambil Grafik Ruangan Per Tahun (JSON)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"pm.test(\"Response is JSON\", function () {",
+							"    pm.response.to.be.json;",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/admin/dashboard/get_barChart_data",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"admin",
+						"dashboard",
+						"get_barChart_data"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost/pbl-perpus-cihuyyy",
+			"type": "string"
+		}
+	]
+}
