@@ -95,7 +95,7 @@ class AdminReadOnlyUser(HttpUser):
     def list_users(self) -> None:
         with self.client.get(
             "/admin/user/index",
-            name="GROUP-5-TC-FUN-MU-01 Tampilkan Daftar Pengguna Admin",
+            name="GROUP-5-TC-FUN-MU-01 Tampilkan Daftar Pengguna",
             allow_redirects=False,
             catch_response=True,
         ) as response:
@@ -118,6 +118,17 @@ class AdminReadOnlyUser(HttpUser):
             "/admin/user/index",
             params={"type": "Mahasiswa"},
             name="GROUP-5-TC-FUN-MU-04 Filter Pengguna Berdasarkan Role Mahasiswa",
+            allow_redirects=False,
+            catch_response=True,
+        ) as response:
+            expect_status(response, {200})
+
+    @task(2)
+    def search_users(self) -> None:
+        with self.client.get(
+            "/admin/user/index",
+            params={"search": "sello"},
+            name="GROUP-5-TC-FUN-MU-05 Mencari pengguna berdasarkan nama",
             allow_redirects=False,
             catch_response=True,
         ) as response:

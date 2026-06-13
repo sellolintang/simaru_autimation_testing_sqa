@@ -7,7 +7,7 @@
 	},
 	"item": [
 		{
-			"name": "GROUP-5-TC-FUN-LG-01: Login Admin untuk",
+			"name": "Session Login Admin",
 			"event": [
 				{
 					"listen": "test",
@@ -170,7 +170,7 @@
 			"response": []
 		},
 		{
-			"name": "GROUP-5-TC-FUN-MU-01: Tampilkan Daftar Pengguna Admin",
+			"name": "GROUP-5-TC-FUN-MU-01: Tampilkan Daftar Pengguna",
 			"event": [
 				{
 					"listen": "test",
@@ -277,6 +277,44 @@
 			},
 			"response": []
 		},
+		{
+			"name": "GROUP-5-TC-FUN-MU-05: Mencari pengguna berdasarkan nama",
+			"event": [
+				{
+				"listen": "test",
+				"script": {
+					"exec": [
+					"pm.test(\"Status code is 200\", function () {",
+					"    pm.response.to.have.status(200);",
+					"});"
+					],
+					"type": "text/javascript"
+				}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+				"raw": "{{base_url}}/admin/user/index?search=sello",
+				"host": [
+					"{{base_url}}"
+				],
+				"path": [
+					"admin",
+					"user",
+					"index"
+				],
+				"query": [
+					{
+					"key": "search",
+					"value": "sello"
+					}
+				]
+				}
+			},
+			"response": []
+			},
 		{
 			"name": "GROUP-5-TC-FUN-DA-01: Tampilkan Halaman Dashboard Admin",
 			"event": [
